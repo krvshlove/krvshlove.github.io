@@ -18,7 +18,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install requests
-        run: pip install requests
+        run: pip install ytmusicapi
 
       - name: Run release script
         run: python update_release.py
