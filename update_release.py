@@ -1,33 +1,38 @@
-import json
-from datetime import datetime, timezone
-from yandex_music import Client
 
-ARTIST_ID = "26848261"
+import requests
+import re
+import html
+
+ARTIST_URL = "https://music.yandex.ru/artist/26848261"
+
+headers = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36"
+}
 
 def main():
-    client = Client().init()
-    info = client.artists_brief_info(ARTIST_ID)
-    releases = getattr(info, "last_releases", None) or []
-    if not releases:
-        # Fallback to artist albums if brief-info has no last_release list
-        albums = client.artists_direct_albums(ARTIST_ID, page=0, page_size=10)
-        releases = getattr(albums, "albums", None) or []
-    if not releases:
-        raise RuntimeError("No releases found in artist response")
+    response = requests.get(ARTIST_URL, headers=headers, timeout=30)
+    print("STATUS:", response.status_code)
+    print("FINAL URL:", response.url)
+    print("HTML SIZE:", len(response.text))
 
-    album = releases[0]
-    cover = getattr(album, "cover", None)
-    cover_uri = getattr(cover, "uri", None) if cover else None
-    cover_url = (cover_uri.replace("%%", "600x600") if cover_uri else "")
+    page = html.unescape(response.text)
 
-    data = {
-        "title": getattr(album, "title", "Latest release"),
-        "cover": cover_url,
-        "url": f"https://music.yandex.ru/album/{getattr(album, 'id', '')}",
-        "updated_at": datetime.now(timezone.utc).isoformat()
-    }
-    with open("release.json", "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+    print("\n--- PAGE TITLE ---")
+    title = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
+    print(title.group(1).strip() if title else "Not found")
+
+    print("\n--- META TAGS ---")
+    for tag in re.findall(r"<meta\b[^>]*>", page, re.I):
+        if any(x in tag.lower() for x in ["og:", "description"]):
+            print(tag[:1000])
+
+    print("\n--- RELEASE DATA ---")
+    keywords = ["last_releases", "lastReleases", "albums", "releaseDate"]
+    for keyword in keywords:
+        positions = [m.start() for m in re.finditer(keyword, page, re.I)]
+        print(f"\n{keyword}: {len(positions)} matches")
+        for pos in positions[:2]:
+            print(page[max(0, pos-250):pos+700])
 
 if __name__ == "__main__":
     main()
