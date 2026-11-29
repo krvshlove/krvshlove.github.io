@@ -3,32 +3,23 @@ import re
 
 URL = "https://music.yandex.ru/artist/26848261"
 
-headers = {
-    "User-Agent": "Mozilla/5.0",
-}
-
-response = requests.get(URL, headers=headers, timeout=30)
-
-print("HTTP STATUS:", response.status_code)
-print("HTML SIZE:", len(response.text))
+response = requests.get(
+    URL,
+    headers={"User-Agent": "Mozilla/5.0"},
+    timeout=30
+)
 
 html = response.text
 
-keywords = [
-    "preloadedAlbums",
-    "preloadedArtist",
-    "directAlbums",
-    "discographyAlbums",
-    "albumId",
-]
+print("HTTP STATUS:", response.status_code)
 
-for keyword in keywords:
-    print(f"{keyword}: {html.find(keyword)}")
+matches = list(re.finditer("preloadedArtist", html))
 
-print("\n--- PRELOADED ALBUMS CONTEXT ---")
+print("MATCHES:", len(matches))
 
-for match in re.finditer("preloadedAlbums", html):
-    start = max(0, match.start() - 300)
-    end = min(len(html), match.start() + 2500)
+for i, match in enumerate(matches):
+    start = max(0, match.start() - 500)
+    end = min(len(html), match.start() + 4000)
+
+    print(f"\n--- MATCH {i + 1} ---")
     print(html[start:end])
-    print("\n--- NEXT MATCH ---\n")
