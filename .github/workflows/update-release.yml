@@ -18,7 +18,19 @@ jobs:
         with:
           python-version: "3.11"
 
-      - run: pip install yandex-music
+      - run: pip install yandex-music requests
+            - name: Test Yandex Music access
+        run: |
+          python - <<'PY'
+          import requests
+          url = "https://music.yandex.ru/artist/26848261"
+          headers = {"User-Agent": "Mozilla/5.0"}
+          r = requests.get(url, headers=headers, timeout=30)
+          print("HTTP STATUS:", r.status_code)
+          print("FINAL URL:", r.url)
+          print("CONTENT TYPE:", r.headers.get("content-type"))
+          print("PAGE TITLE:", r.text[:500])
+          PY
       - run: python update_release.py
 
       - name: Commit release data if changed
