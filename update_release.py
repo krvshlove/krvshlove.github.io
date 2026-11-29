@@ -8,13 +8,21 @@ from ytmusicapi import YTMusic
 CHANNEL_ID = "UCNgNnBepUZB74AhxBlZ09UQ"
 ARTIST_URL = "https://music.yandex.ru/artist/26848261"
 
+# Временно оставляем последний подтверждённый релиз.
+CONFIRMED_TITLE = "Нижнее бельё"
+
+
 def main():
+    print("Connecting to YouTube Music...")
+
     yt = YTMusic()
     artist = yt.get_artist(CHANNEL_ID)
 
     releases = []
 
     for section in ("albums", "singles"):
+        print(f"\nLoading section: {section}")
+
         data = artist.get(section) or {}
         browse_id = data.get("browseId")
         params = data.get("params")
@@ -40,26 +48,42 @@ def main():
             )
 
             if title and year and cover:
-                releases.append({
+                release = {
                     "title": title,
                     "year": str(year),
                     "cover": cover
-                })
+                }
+
+                if release not in releases:
+                    releases.append(release)
 
     if not releases:
-        raise RuntimeError("No releases with covers found")
+        raise RuntimeError(
+            "No releases found. Existing release.json was not changed."
+        )
 
-    # Пока используем подтверждённый актуальный релиз.
+    print("\n========== ALL FOUND RELEASES ==========")
+
+    for index, item in enumerate(releases, 1):
+        print(
+            f"{index}. {item['title']} "
+            f"— {item['year']}"
+        )
+
+    print("========================================\n")
+
     latest = next(
-        (item for item in releases
-         if item["title"] == "Нижнее бельё"),
+        (
+            item for item in releases
+            if item["title"] == CONFIRMED_TITLE
+        ),
         None
     )
 
     if latest is None:
         raise RuntimeError(
-            "Confirmed release not found. "
-            "Check YouTube Music artist releases."
+            f"Confirmed release '{CONFIRMED_TITLE}' not found. "
+            "Existing release.json was not changed."
         )
 
     result = {
@@ -74,7 +98,7 @@ def main():
         encoding="utf-8"
     )
 
-    print("Latest release:", latest["title"])
+    print("Selected release:", latest["title"])
     print("Cover:", latest["cover"])
     print("release.json updated successfully")
 
