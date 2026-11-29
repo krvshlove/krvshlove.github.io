@@ -1,11 +1,14 @@
 
-name: Test Yandex Music access
+name: Update latest release
 
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  test:
+  update:
     runs-on: ubuntu-latest
 
     steps:
@@ -17,8 +20,16 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install requests
+      - name: Install dependencies
         run: pip install ytmusicapi
 
-      - name: Run release script
+      - name: Update release
         run: python update_release.py
+
+      - name: Save release.json to GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add release.json
+          git diff --cached --quiet || git commit -m "Update latest release"
+          git push
