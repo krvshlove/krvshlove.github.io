@@ -1,36 +1,37 @@
 import requests
 import re
 
-URL = "https://music.yandex.ru/artist/26848261/releases"
+BASE = "https://yastatic.net/s3/music-frontend-static/music/v4.1780.1/_next/static/chunks/"
 
-response = requests.get(
-    URL,
-    headers={"User-Agent": "Mozilla/5.0"},
-    timeout=30
-)
+FILES = [
+    "page-79020b04db787ce0.js",
+    "28562-dbeae88caa7695f7.js",
+    "67110-bb7b4a90914953f1.js",
+]
 
-html = response.text
+for filename in FILES:
+    url = BASE + filename
 
-print("HTTP STATUS:", response.status_code)
-print("FINAL URL:", response.url)
-print("HTML SIZE:", len(html))
+    response = requests.get(
+        url,
+        headers={"User-Agent": "Mozilla/5.0"},
+        timeout=30
+    )
 
-for keyword in [
-    "preloadedAlbums",
-    "albumId",
-    "releaseDate",
-    "coverUri",
-    "discography",
-    "direct-albums",
-]:
-    print(f"{keyword}: {html.find(keyword)}")
+    print("\n==========", filename, "==========")
+    print("STATUS:", response.status_code)
+    print("SIZE:", len(response.text))
 
-print("\n--- ALBUM DATA MATCHES ---")
+    js = response.text
 
-for keyword in ["coverUri", "releaseDate", "albumId"]:
-    matches = list(re.finditer(keyword, html))
-    for match in matches[:3]:
-        start = max(0, match.start() - 300)
-        end = min(len(html), match.start() + 1000)
-        print(f"\nKEYWORD: {keyword}")
-        print(html[start:end])
+    for keyword in [
+        "getDirectAlbums",
+        "getDiscographyAlbums",
+        "direct-albums",
+        "ArtistsResource",
+    ]:
+        positions = [m.start() for m in re.finditer(keyword, js)]
+
+        for pos in positions[:3]:
+            print(f"\n--- {keyword} ---")
+            print(js[max(0, pos - 500):pos + 1200])
