@@ -8,8 +8,7 @@ from ytmusicapi import YTMusic
 CHANNEL_ID = "UCNgNnBepUZB74AhxBlZ09UQ"
 ARTIST_URL = "https://music.yandex.ru/artist/26848261"
 
-# Временно оставляем последний подтверждённый релиз.
-CONFIRMED_TITLE = "Нижнее бельё"
+RELEASE_FILE = Path("release.json")
 
 
 def main():
@@ -21,7 +20,7 @@ def main():
     releases = []
 
     for section in ("albums", "singles"):
-        print(f"\nLoading section: {section}")
+        print(f"Loading section: {section}")
 
         data = artist.get(section) or {}
         browse_id = data.get("browseId")
@@ -47,10 +46,10 @@ def main():
                 if thumbnails else ""
             )
 
-            if title and year and cover:
+            if title and cover:
                 release = {
                     "title": title,
-                    "year": str(year),
+                    "year": str(year or ""),
                     "cover": cover
                 }
 
@@ -59,31 +58,23 @@ def main():
 
     if not releases:
         raise RuntimeError(
-            "No releases found. Existing release.json was not changed."
+            "No releases found. release.json was not changed."
         )
 
     print("\n========== ALL FOUND RELEASES ==========")
 
     for index, item in enumerate(releases, 1):
-        print(
-            f"{index}. {item['title']} "
-            f"— {item['year']}"
-        )
+        print(f"{index}. {item['title']} — {item['year']}")
 
     print("========================================\n")
 
-    latest = next(
-        (
-            item for item in releases
-            if item["title"] == CONFIRMED_TITLE
-        ),
-        None
-    )
+    # YouTube Music currently returns newest releases first.
+    latest = releases[0]
 
-    if latest is None:
+    if not latest.get("title") or not latest.get("cover"):
         raise RuntimeError(
-            f"Confirmed release '{CONFIRMED_TITLE}' not found. "
-            "Existing release.json was not changed."
+            "First release has incomplete data. "
+            "release.json was not changed."
         )
 
     result = {
@@ -93,12 +84,12 @@ def main():
         "updated_at": datetime.now(timezone.utc).isoformat()
     }
 
-    Path("release.json").write_text(
+    RELEASE_FILE.write_text(
         json.dumps(result, ensure_ascii=False, indent=2),
         encoding="utf-8"
     )
 
-    print("Selected release:", latest["title"])
+    print("Selected latest release:", latest["title"])
     print("Cover:", latest["cover"])
     print("release.json updated successfully")
 
