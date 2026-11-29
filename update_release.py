@@ -1,41 +1,39 @@
 import requests
 import re
 
-URL = "https://yastatic-net.ru/s3/music-frontend-static/music/v4.1780.1/_next/static/chunks/app/(product)/(core)/(app)/artist/%5BartistId%5D/page-79020b04db787ce0.js"
+BASE = "https://music.yandex.ru/artist/26848261"
 
 headers = {
     "User-Agent": "Mozilla/5.0 Chrome/120.0.0.0 Safari/537.36"
 }
 
-print("Downloading artist page JavaScript...")
+html = requests.get(BASE, headers=headers, timeout=30).text
 
-response = requests.get(URL, headers=headers, timeout=30)
+scripts = re.findall(r'<script[^>]+src=["\']([^"\']+)', html)
 
-print("STATUS:", response.status_code)
-response.raise_for_status()
+if not scripts:
+    print("No scripts found")
+    raise SystemExit
 
-js = response.text
+for url in scripts:
+    if url.startswith("/"):
+        url = "https://music.yandex.ru" + url
+    elif url.startswith("//"):
+        url = "https:" + url
 
-print("FILE SIZE:", len(js))
+    try:
+        response = requests.get(url, headers=headers, timeout=20)
+        js = response.text
+    except Exception:
+        continue
 
-keywords = [
-    "artist",
-    "albums",
-    "releases",
-    "release",
-    "tracks",
-    "cover",
-    "api",
-    "getArtist",
-    "getAlbums",
-    "getArtistAlbums"
-]
+    if "getArtist" in js or "getIds" in js:
+        print("\nFOUND:", url)
+        print("SIZE:", len(js))
 
-for keyword in keywords:
-    matches = list(re.finditer(keyword, js, re.I))
-    print(f"\n===== {keyword}: {len(matches)} matches =====")
-
-    for match in matches[:3]:
-        start = max(0, match.start() - 300)
-        end = min(len(js), match.end() + 600)
-        print(js[start:end])
+        for keyword in ["getArtist", "getIds"]:
+            for match in list(re.finditer(keyword, js))[:5]:
+                start = max(0, match.start() - 700)
+                end = min(len(js), match.end() + 1200)
+                print(f"\n--- {keyword} ---")
+                print(js[start:end])
