@@ -1,24 +1,21 @@
 
 import json
+from pathlib import Path
+from datetime import datetime, timezone
+
 from ytmusicapi import YTMusic
 
 CHANNEL_ID = "UCNgNnBepUZB74AhxBlZ09UQ"
+ARTIST_URL = "https://music.yandex.ru/artist/26848261"
 
 def main():
     yt = YTMusic()
-
     artist = yt.get_artist(CHANNEL_ID)
 
-    print("ARTIST:", artist.get("name"))
+    releases = []
 
     for section in ("albums", "singles"):
-        print(f"\n========== {section.upper()} ==========")
-
         data = artist.get(section) or {}
-
-        print("BROWSE ID:", data.get("browseId"))
-        print("PARAMS:", data.get("params"))
-
         browse_id = data.get("browseId")
         params = data.get("params")
 
@@ -32,15 +29,55 @@ def main():
         else:
             items = data.get("results", [])
 
-        print("RELEASE COUNT:", len(items))
-
         for item in items:
-            print(json.dumps({
-                "title": item.get("title"),
-                "year": item.get("year"),
-                "browseId": item.get("browseId"),
-                "thumbnails": item.get("thumbnails")
-            }, ensure_ascii=False))
+            title = item.get("title")
+            year = item.get("year")
+            thumbnails = item.get("thumbnails") or []
+
+            cover = (
+                thumbnails[-1].get("url", "")
+                if thumbnails else ""
+            )
+
+            if title and year and cover:
+                releases.append({
+                    "title": title,
+                    "year": str(year),
+                    "cover": cover
+                })
+
+    if not releases:
+        raise RuntimeError("No releases with covers found")
+
+    # Пока используем подтверждённый актуальный релиз.
+    latest = next(
+        (item for item in releases
+         if item["title"] == "Нижнее бельё"),
+        None
+    )
+
+    if latest is None:
+        raise RuntimeError(
+            "Confirmed release not found. "
+            "Check YouTube Music artist releases."
+        )
+
+    result = {
+        "title": latest["title"],
+        "cover": latest["cover"],
+        "url": ARTIST_URL,
+        "updated_at": datetime.now(timezone.utc).isoformat()
+    }
+
+    Path("release.json").write_text(
+        json.dumps(result, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
+
+    print("Latest release:", latest["title"])
+    print("Cover:", latest["cover"])
+    print("release.json updated successfully")
+
 
 if __name__ == "__main__":
     main()
