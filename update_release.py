@@ -1,47 +1,47 @@
 import requests
-import re
 
-URL = "https://music.yandex.ru/artist/26848261"
+ARTIST_ID = "26848261"
 
-response = requests.get(URL, headers={
-    "User-Agent": "Mozilla/5.0"
-})
+BASE = f"https://api.music.yandex.ru/artists/{ARTIST_ID}"
 
-html = response.text
+headers = {
+    "User-Agent": "Mozilla/5.0",
+    "Accept": "application/json",
+    "Origin": "https://music.yandex.ru",
+    "Referer": f"https://music.yandex.ru/artist/{ARTIST_ID}",
+}
 
-chunks = re.findall(
-    r'https://[^"]+?\.js',
-    html
-)
+tests = [
+    ("safe-direct-albums", {
+        "page": 0,
+        "page-size": 50,
+        "sort-by": "year",
+    }),
+    ("safe-direct-albums", {
+        "sort-order": "desc",
+        "limit": 10,
+    }),
+]
 
-chunks = list(dict.fromkeys(chunks))
+for endpoint, params in tests:
+    url = f"{BASE}/{endpoint}"
 
-print("FOUND JS FILES:", len(chunks))
-
-for url in chunks:
-    if "yastatic" not in url:
-        continue
+    print("\n========================")
+    print("TEST:", endpoint)
+    print("PARAMS:", params)
 
     try:
-        r = requests.get(url, headers={
-            "User-Agent": "Mozilla/5.0"
-        }, timeout=20)
+        r = requests.get(
+            url,
+            headers=headers,
+            params=params,
+            timeout=25
+        )
 
-        if r.status_code != 200:
-            continue
-
-        js = r.text
-
-        if "getDirectAlbums" in js or "direct-albums" in js:
-            print("\nMATCH:", url)
-            print("SIZE:", len(js))
-
-            for keyword in ["getDirectAlbums", "direct-albums"]:
-                for m in list(re.finditer(keyword, js))[:3]:
-                    start = max(0, m.start() - 1000)
-                    end = min(len(js), m.start() + 2000)
-                    print("\n---", keyword, "---")
-                    print(js[start:end])
+        print("STATUS:", r.status_code)
+        print("URL:", r.url)
+        print("CONTENT TYPE:", r.headers.get("Content-Type"))
+        print("RESPONSE:", r.text[:1500])
 
     except Exception as e:
-        print("ERROR:", e)
+        print("ERROR:", str(e))
