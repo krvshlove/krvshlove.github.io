@@ -1,37 +1,47 @@
 import requests
 import re
 
-BASE = "https://yastatic.net/s3/music-frontend-static/music/v4.1780.1/_next/static/chunks/"
+URL = "https://music.yandex.ru/artist/26848261"
 
-FILES = [
-    "page-79020b04db787ce0.js",
-    "28562-dbeae88caa7695f7.js",
-    "67110-bb7b4a90914953f1.js",
-]
+response = requests.get(URL, headers={
+    "User-Agent": "Mozilla/5.0"
+})
 
-for filename in FILES:
-    url = BASE + filename
+html = response.text
 
-    response = requests.get(
-        url,
-        headers={"User-Agent": "Mozilla/5.0"},
-        timeout=30
-    )
+chunks = re.findall(
+    r'https://[^"]+?\.js',
+    html
+)
 
-    print("\n==========", filename, "==========")
-    print("STATUS:", response.status_code)
-    print("SIZE:", len(response.text))
+chunks = list(dict.fromkeys(chunks))
 
-    js = response.text
+print("FOUND JS FILES:", len(chunks))
 
-    for keyword in [
-        "getDirectAlbums",
-        "getDiscographyAlbums",
-        "direct-albums",
-        "ArtistsResource",
-    ]:
-        positions = [m.start() for m in re.finditer(keyword, js)]
+for url in chunks:
+    if "yastatic" not in url:
+        continue
 
-        for pos in positions[:3]:
-            print(f"\n--- {keyword} ---")
-            print(js[max(0, pos - 500):pos + 1200])
+    try:
+        r = requests.get(url, headers={
+            "User-Agent": "Mozilla/5.0"
+        }, timeout=20)
+
+        if r.status_code != 200:
+            continue
+
+        js = r.text
+
+        if "getDirectAlbums" in js or "direct-albums" in js:
+            print("\nMATCH:", url)
+            print("SIZE:", len(js))
+
+            for keyword in ["getDirectAlbums", "direct-albums"]:
+                for m in list(re.finditer(keyword, js))[:3]:
+                    start = max(0, m.start() - 1000)
+                    end = min(len(js), m.start() + 2000)
+                    print("\n---", keyword, "---")
+                    print(js[start:end])
+
+    except Exception as e:
+        print("ERROR:", e)
