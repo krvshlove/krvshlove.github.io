@@ -3,29 +3,34 @@ import re
 
 URL = "https://music.yandex.ru/artist/26848261"
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 Chrome/120.0.0.0 Safari/537.36"
+headers = {
+    "User-Agent": "Mozilla/5.0"
 }
 
-html = requests.get(URL, headers=HEADERS, timeout=30).text
-scripts = re.findall(r'<script[^>]+src=["\']([^"\']+)', html)
+html = requests.get(URL, headers=headers, timeout=30).text
+
+scripts = re.findall(
+    r'<script[^>]+src=["\']([^"\']+\.js[^"\']*)',
+    html
+)
 
 keywords = [
-    "getArtistTrackIds",
-    "getArtistAlbums",
-    "getAlbumsByArtist",
-    "getArtistReleases",
-    "getInfo"
+    "artistsResource",
+    "class ArtistsResource",
+    "getArtistTrackIds:",
+    "getArtistTrackIds(",
+    "getInfo:",
+    "getArtistSkeleton:"
 ]
 
-for url in scripts:
-    if url.startswith("//"):
-        url = "https:" + url
-    elif url.startswith("/"):
-        url = "https://music.yandex.ru" + url
+for src in scripts:
+    if src.startswith("//"):
+        src = "https:" + src
+    elif src.startswith("/"):
+        src = "https://music.yandex.ru" + src
 
     try:
-        response = requests.get(url, headers=HEADERS, timeout=20)
+        response = requests.get(src, headers=headers, timeout=20)
         js = response.text
     except Exception:
         continue
@@ -33,21 +38,20 @@ for url in scripts:
     found = []
 
     for keyword in keywords:
-        matches = list(re.finditer(keyword, js, re.I))
-        if matches:
-            found.append((keyword, matches))
+        start = 0
+        while True:
+            pos = js.find(keyword, start)
+            if pos == -1:
+                break
 
-    if not found:
-        continue
+            found.append((keyword, pos))
+            start = pos + len(keyword)
 
-    print("\n\n========== FILE ==========")
-    print(url)
-    print("SIZE:", len(js))
+    if found:
+        print("\n========== FILE ==========")
+        print(src)
+        print("SIZE:", len(js))
 
-    for keyword, matches in found:
-        print(f"\n--- {keyword}: {len(matches)} matches ---")
-
-        for match in matches[:2]:
-            start = max(0, match.start() - 1000)
-            end = min(len(js), match.end() + 1500)
-            print(js[start:end])
+        for keyword, pos in found[:5]:
+            print(f"\n--- {keyword} ---")
+            print(js[max(0, pos - 1200):pos + 2200])
