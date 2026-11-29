@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -23,17 +24,50 @@ h1{font-size:clamp(64px,13vw,140px);letter-spacing:-.09em;line-height:.8;margin:
 a.link{display:flex;align-items:center;justify-content:space-between;padding:18px;border:1px solid var(--line);color:var(--fg);text-decoration:none;text-transform:uppercase;letter-spacing:.08em;font-size:12px;transition:.18s}
 a.link:hover{background:var(--fg);color:var(--bg)}
 a.link span:last-child{font-size:17px}
-.release{display:flex;gap:18px;align-items:center;border:1px solid var(--line);padding:14px}
-.release-cover{width:96px;height:96px;object-fit:cover}
+
+/* Latest release */
+.release-card{
+display:flex;align-items:center;gap:18px;
+width:100%;padding:14px;
+border:1px solid var(--line);
+background:transparent;color:var(--fg);
+text-align:left;text-decoration:none;
+cursor:pointer;transition:.2s;
+font:inherit
+}
+.release-card:hover{background:#171717;border-color:#777}
+.release-cover{width:110px;height:110px;object-fit:cover;flex-shrink:0}
 .release-info{font-size:12px;color:var(--muted);line-height:1.6}
-.release-info strong{display:block;color:var(--fg);font-size:16px;margin-bottom:4px}
+.release-info strong{display:block;color:var(--fg);font-size:18px;margin-bottom:5px}
+.release-hint{font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px;color:#aaa}
+.release-platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.release-platform{
+display:flex;align-items:center;justify-content:space-between;
+padding:16px;border:1px solid var(--line);
+color:var(--fg);text-decoration:none;
+text-transform:uppercase;letter-spacing:.06em;
+font-size:11px;transition:.18s
+}
+.release-platform:hover{background:var(--fg);color:var(--bg)}
+.release-platform span:last-child{font-size:16px}
 footer{margin-top:48px;display:flex;justify-content:space-between;color:#777;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-@media(max-width:650px){main{padding-top:26px}.hero{grid-template-columns:1fr;gap:24px;margin:36px 0}.photo{max-height:430px}h1{font-size:clamp(72px,18vw,120px)}.links{grid-template-columns:1fr}.top{font-size:9px}footer{gap:12px}}
+@media(max-width:650px){
+main{padding-top:26px}
+.hero{grid-template-columns:1fr;gap:24px;margin:36px 0}
+.photo{max-height:430px}
+h1{font-size:clamp(72px,18vw,120px)}
+.links{grid-template-columns:1fr}
+.top{font-size:9px}
+footer{gap:12px}
+.release-cover{width:88px;height:88px}
+.release-platforms{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 <main>
   <div class="top"><span>Independent artist</span><span>Official links / 01</span></div>
+
   <section class="hero">
     <img class="photo" src="artist.jpg" alt="krvsh">
     <div>
@@ -42,6 +76,7 @@ footer{margin-top:48px;display:flex;justify-content:space-between;color:#777;fon
       <p class="intro">All my links in one place.<br>Listen, follow, stay around.</p>
     </div>
   </section>
+
   <section class="section">
     <div class="section-title">Listen</div>
     <div class="links">
@@ -51,6 +86,7 @@ footer{margin-top:48px;display:flex;justify-content:space-between;color:#777;fon
       <a class="link" href="https://music.youtube.com/channel/UCNgNnBepUZB74AhxBlZ09UQ" target="_blank" rel="noopener"><span>YouTube Music</span><span>↗</span></a>
     </div>
   </section>
+
   <section class="section">
     <div class="section-title">Follow</div>
     <div class="links">
@@ -60,26 +96,61 @@ footer{margin-top:48px;display:flex;justify-content:space-between;color:#777;fon
       <a class="link" href="https://www.tiktok.com/@krvsh.luv" target="_blank" rel="noopener"><span>TikTok</span><span>↗</span></a>
     </div>
   </section>
+
   <section class="section">
     <div class="section-title">Latest release</div>
-    <div class="release">
+
+    <a class="release-card" id="release-card"
+       href="https://music.yandex.ru/artist/26848261"
+       target="_blank" rel="noopener">
       <img class="release-cover" id="release-cover" src="artist.jpg" alt="Latest release cover">
-      <div class="release-info"><strong id="release-title">Latest release</strong><a id="release-link" href="https://music.yandex.ru/artist/26848261" target="_blank" rel="noopener" style="color:inherit">Listen on Yandex Music ↗</a><div id="release-updated" style="margin-top:8px"></div></div>
+      <div class="release-info">
+        <strong id="release-title">Latest release</strong>
+        <span>krvsh</span>
+        <div class="release-hint">Open release ↗</div>
+      </div>
+    </a>
+
+    <div class="release-platforms">
+      <a class="release-platform" href="https://music.yandex.ru/artist/26848261" target="_blank" rel="noopener">
+        <span>Yandex Music</span><span>↗</span>
+      </a>
+      <a class="release-platform" href="https://vk.ru/artist/773346568574113902" target="_blank" rel="noopener">
+        <span>VK Music</span><span>↗</span>
+      </a>
+      <a class="release-platform" href="https://open.spotify.com/artist/7yC8K3YjmOvHLdVMmU1apf" target="_blank" rel="noopener">
+        <span>Spotify</span><span>↗</span>
+      </a>
     </div>
+
+    <div id="release-updated" style="font-size:10px;color:#777;margin-top:10px"></div>
   </section>
+
   <footer><span>krvsh © 2026</span><span>Made to be heard.</span></footer>
 </main>
+
 <script>
 (async()=>{
  try {
    const response=await fetch('./release.json?'+Date.now());
    if(!response.ok) return;
+
    const release=await response.json();
-   if(release.title) document.getElementById('release-title').textContent=release.title;
-   if(release.cover) document.getElementById('release-cover').src=release.cover;
-   if(release.url) document.getElementById('release-link').href=release.url;
-   if(release.updated_at) document.getElementById('release-updated').textContent='Auto-updated';
- } catch(e) { /* fallback to artist link */ }
+
+   if(release.title)
+     document.getElementById('release-title').textContent=release.title;
+
+   if(release.cover)
+     document.getElementById('release-cover').src=release.cover;
+
+   if(release.url)
+     document.getElementById('release-card').href=release.url;
+
+   if(release.updated_at)
+     document.getElementById('release-updated').textContent='Auto-updated';
+ } catch(e) {
+   console.error('Could not load release.json',e);
+ }
 })();
 </script>
 </body>
