@@ -1,42 +1,34 @@
-name: Update latest release
+name: Test Yandex Music access
 
 on:
-  schedule:
-    - cron: "17 5 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
-  update:
+  test:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+    steps:
+      - name: Install Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - run: pip install yandex-music requests
-            - name: Test Yandex Music access
+      - name: Install requests
+        run: pip install requests
+
+      - name: Check Yandex Music
         run: |
           python - <<'PY'
           import requests
+
           url = "https://music.yandex.ru/artist/26848261"
           headers = {"User-Agent": "Mozilla/5.0"}
+
           r = requests.get(url, headers=headers, timeout=30)
+
           print("HTTP STATUS:", r.status_code)
           print("FINAL URL:", r.url)
           print("CONTENT TYPE:", r.headers.get("content-type"))
           print("PAGE TITLE:", r.text[:500])
-          PY
-      - run: python update_release.py
 
-      - name: Commit release data if changed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add release.json
-          git commit -m "Update latest release" || exit 0
-          git push
+          PY
