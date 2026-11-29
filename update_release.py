@@ -8,16 +8,17 @@ from ytmusicapi import YTMusic
 CHANNEL_ID = "UCNgNnBepUZB74AhxBlZ09UQ"
 ARTIST_URL = "https://music.yandex.ru/artist/26848261"
 
-OUTPUT_FILE = Path("release.json")
-
-
 def main():
-    print("Connecting to YouTube Music...")
-
     yt = YTMusic()
+
+    # Проверяем конкретный трек и его обложки
     song = yt.get_song("nc0SLsyAW4w")
 
-print(json.dumps(song, ensure_ascii=False, indent=2))
+    print("TRACK METADATA:")
+    print(json.dumps(song, ensure_ascii=False, indent=2))
+
+    artist = yt.get_artist(CHANNEL_ID)
+    print("Artist:", artist.get("name"))
 
     releases = []
 
@@ -27,8 +28,6 @@ print(json.dumps(song, ensure_ascii=False, indent=2))
         params = data.get("params")
 
         if browse_id and params:
-            print(f"Loading {section}...")
-
             items = yt.get_artist_albums(
                 browse_id,
                 params,
@@ -52,14 +51,14 @@ print(json.dumps(song, ensure_ascii=False, indent=2))
                 releases.append({
                     "title": title,
                     "year": str(year),
-                    "cover": cover,
+                    "cover": cover
                 })
 
     if not releases:
-        raise RuntimeError("No releases found for artist")
+        raise RuntimeError("No releases found")
 
     releases.sort(
-        key=lambda x: x["year"],
+        key=lambda item: item["year"],
         reverse=True
     )
 
@@ -72,14 +71,12 @@ print(json.dumps(song, ensure_ascii=False, indent=2))
         "updated_at": datetime.now(timezone.utc).isoformat()
     }
 
-    OUTPUT_FILE.write_text(
+    Path("release.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2),
         encoding="utf-8"
     )
 
-    print("\nLATEST RELEASE:")
-    print(json.dumps(result, ensure_ascii=False, indent=2))
-    print("\nrelease.json updated successfully")
+    print("release.json updated")
 
 
 if __name__ == "__main__":
