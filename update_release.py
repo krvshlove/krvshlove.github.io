@@ -1,29 +1,24 @@
 
 import json
-from pathlib import Path
-from datetime import datetime, timezone
-
 from ytmusicapi import YTMusic
 
 CHANNEL_ID = "UCNgNnBepUZB74AhxBlZ09UQ"
-ARTIST_URL = "https://music.yandex.ru/artist/26848261"
 
 def main():
     yt = YTMusic()
 
-    # Проверяем конкретный трек и его обложки
-    song = yt.get_song("nc0SLsyAW4w")
-
-    print("TRACK METADATA:")
-    print(json.dumps(song, ensure_ascii=False, indent=2))
-
     artist = yt.get_artist(CHANNEL_ID)
-    print("Artist:", artist.get("name"))
 
-    releases = []
+    print("ARTIST:", artist.get("name"))
 
     for section in ("albums", "singles"):
+        print(f"\n========== {section.upper()} ==========")
+
         data = artist.get(section) or {}
+
+        print("BROWSE ID:", data.get("browseId"))
+        print("PARAMS:", data.get("params"))
+
         browse_id = data.get("browseId")
         params = data.get("params")
 
@@ -37,47 +32,15 @@ def main():
         else:
             items = data.get("results", [])
 
+        print("RELEASE COUNT:", len(items))
+
         for item in items:
-            title = item.get("title")
-            year = item.get("year")
-            thumbnails = item.get("thumbnails") or []
-
-            cover = (
-                thumbnails[-1].get("url", "")
-                if thumbnails else ""
-            )
-
-            if title and year:
-                releases.append({
-                    "title": title,
-                    "year": str(year),
-                    "cover": cover
-                })
-
-    if not releases:
-        raise RuntimeError("No releases found")
-
-    releases.sort(
-        key=lambda item: item["year"],
-        reverse=True
-    )
-
-    latest = releases[0]
-
-    result = {
-        "title": latest["title"],
-        "cover": latest["cover"],
-        "url": ARTIST_URL,
-        "updated_at": datetime.now(timezone.utc).isoformat()
-    }
-
-    Path("release.json").write_text(
-        json.dumps(result, ensure_ascii=False, indent=2),
-        encoding="utf-8"
-    )
-
-    print("release.json updated")
-
+            print(json.dumps({
+                "title": item.get("title"),
+                "year": item.get("year"),
+                "browseId": item.get("browseId"),
+                "thumbnails": item.get("thumbnails")
+            }, ensure_ascii=False))
 
 if __name__ == "__main__":
     main()
