@@ -15,9 +15,9 @@ def main():
     print("Connecting to YouTube Music...")
 
     yt = YTMusic()
-    artist = yt.get_artist(CHANNEL_ID)
+    song = yt.get_song("nc0SLsyAW4w")
 
-    print("Artist:", artist.get("name"))
+print(json.dumps(song, ensure_ascii=False, indent=2))
 
     releases = []
 
