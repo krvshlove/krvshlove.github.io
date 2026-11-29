@@ -1,53 +1,74 @@
 import requests
-import re
+import uuid
+import json
 
-BASE = "https://music.yandex.ru/artist/26848261"
+ARTIST_ID = "26848261"
 
-headers = {"User-Agent": "Mozilla/5.0"}
+url = f"https://api.music.yandex.ru/artists/{ARTIST_ID}/direct-albums"
 
-html = requests.get(BASE, headers=headers, timeout=30).text
+headers = {
+    "User-Agent": "Mozilla/5.0",
+    "Accept": "application/json",
+    "Origin": "https://music.yandex.ru",
+    "Referer": f"https://music.yandex.ru/artist/{ARTIST_ID}",
+    "X-Requested-With": "XMLHttpRequest",
+    "X-Retpath-Y": f"https://music.yandex.ru/artist/{ARTIST_ID}",
+    "x-request-id": str(uuid.uuid4()),
+    "x-yandex-music-client": "YandexMusicWebNext/1.0.0",
+    "x-yandex-music-without-invocation-info": "1",
+    "accept-language": "ru",
+}
 
-scripts = re.findall(
-    r'<script[^>]+src=["\']([^"\']+\.js[^"\']*)',
-    html
+params = {
+    "page": 0,
+    "page-size": 50,
+    "sort-by": "year",
+}
+
+print("Testing Yandex Music API...")
+response = requests.get(
+    url,
+    headers=headers,
+    params=params,
+    timeout=30
 )
 
-keywords = [
-    "getDirectAlbums",
-    "getDiscographyAlbums",
-    "getAlsoAlbums",
-    "class ArtistsResource",
-    "ArtistsResource",
-    "artistsResource:"
-]
+print("HTTP STATUS:", response.status_code)
+print("URL:", response.url)
+print("CONTENT TYPE:", response.headers.get("Content-Type"))
 
-for src in scripts:
-    if src.startswith("//"):
-        src = "https:" + src
-    elif src.startswith("/"):
-        src = "https://music.yandex.ru" + src
+if not response.ok:
+    print("ERROR RESPONSE:")
+    print(response.text[:2000])
+    raise SystemExit(1)
 
-    try:
-        js = requests.get(src, headers=headers, timeout=20).text
-    except Exception:
-        continue
+try:
+    data = response.json()
+except Exception:
+    print("Response is not valid JSON:")
+    print(response.text[:2000])
+    raise SystemExit(1)
 
-    matches = []
+print("TOP LEVEL KEYS:",
+      list(data.keys()) if isinstance(data, dict) else type(data).__name__)
 
-    for word in keywords:
-        start = 0
-        while True:
-            pos = js.find(word, start)
-            if pos == -1:
-                break
-            matches.append((word, pos))
-            start = pos + len(word)
+payload = data.get("result", data) if isinstance(data, dict) else data
 
-    if matches:
-        print("\n========== FILE ==========")
-        print(src)
-        print("SIZE:", len(js))
+if isinstance(payload, dict) and "albums" in payload:
+    albums = payload["albums"]
+elif isinstance(payload, list):
+    albums = payload
+else:
+    print("Unexpected JSON structure:")
+    print(json.dumps(data, ensure_ascii=False)[:3000])
+    raise SystemExit(1)
 
-        for word, pos in matches[:8]:
-            print(f"\n--- {word} ---")
-            print(js[max(0, pos - 1800):pos + 2500])
+print("ALBUM COUNT:", len(albums))
+
+for album in albums[:10]:
+    print("--------------------")
+    print("TITLE:", album.get("title"))
+    print("YEAR:", album.get("year"))
+    print("ID:", album.get("id"))
+    print("COVER:", album.get("coverUri"))
+    print("RELEASE DATE:", album.get("releaseDate"))
