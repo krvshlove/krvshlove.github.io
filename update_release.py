@@ -1,13 +1,11 @@
 import requests
 import re
 
-URL = "https://music.yandex.ru/artist/26848261"
+BASE = "https://music.yandex.ru/artist/26848261"
 
-headers = {
-    "User-Agent": "Mozilla/5.0"
-}
+headers = {"User-Agent": "Mozilla/5.0"}
 
-html = requests.get(URL, headers=headers, timeout=30).text
+html = requests.get(BASE, headers=headers, timeout=30).text
 
 scripts = re.findall(
     r'<script[^>]+src=["\']([^"\']+\.js[^"\']*)',
@@ -15,12 +13,12 @@ scripts = re.findall(
 )
 
 keywords = [
-    "artistsResource",
+    "getDirectAlbums",
+    "getDiscographyAlbums",
+    "getAlsoAlbums",
     "class ArtistsResource",
-    "getArtistTrackIds:",
-    "getArtistTrackIds(",
-    "getInfo:",
-    "getArtistSkeleton:"
+    "ArtistsResource",
+    "artistsResource:"
 ]
 
 for src in scripts:
@@ -30,28 +28,26 @@ for src in scripts:
         src = "https://music.yandex.ru" + src
 
     try:
-        response = requests.get(src, headers=headers, timeout=20)
-        js = response.text
+        js = requests.get(src, headers=headers, timeout=20).text
     except Exception:
         continue
 
-    found = []
+    matches = []
 
-    for keyword in keywords:
+    for word in keywords:
         start = 0
         while True:
-            pos = js.find(keyword, start)
+            pos = js.find(word, start)
             if pos == -1:
                 break
+            matches.append((word, pos))
+            start = pos + len(word)
 
-            found.append((keyword, pos))
-            start = pos + len(keyword)
-
-    if found:
+    if matches:
         print("\n========== FILE ==========")
         print(src)
         print("SIZE:", len(js))
 
-        for keyword, pos in found[:5]:
-            print(f"\n--- {keyword} ---")
-            print(js[max(0, pos - 1200):pos + 2200])
+        for word, pos in matches[:8]:
+            print(f"\n--- {word} ---")
+            print(js[max(0, pos - 1800):pos + 2500])
