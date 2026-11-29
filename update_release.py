@@ -1,7 +1,7 @@
 import requests
 import re
 
-URL = "https://music.yandex.ru/artist/26848261"
+URL = "https://music.yandex.ru/artist/26848261/releases"
 
 response = requests.get(
     URL,
@@ -12,14 +12,25 @@ response = requests.get(
 html = response.text
 
 print("HTTP STATUS:", response.status_code)
+print("FINAL URL:", response.url)
+print("HTML SIZE:", len(html))
 
-matches = list(re.finditer("preloadedArtist", html))
+for keyword in [
+    "preloadedAlbums",
+    "albumId",
+    "releaseDate",
+    "coverUri",
+    "discography",
+    "direct-albums",
+]:
+    print(f"{keyword}: {html.find(keyword)}")
 
-print("MATCHES:", len(matches))
+print("\n--- ALBUM DATA MATCHES ---")
 
-for i, match in enumerate(matches):
-    start = max(0, match.start() - 500)
-    end = min(len(html), match.start() + 4000)
-
-    print(f"\n--- MATCH {i + 1} ---")
-    print(html[start:end])
+for keyword in ["coverUri", "releaseDate", "albumId"]:
+    matches = list(re.finditer(keyword, html))
+    for match in matches[:3]:
+        start = max(0, match.start() - 300)
+        end = min(len(html), match.start() + 1000)
+        print(f"\nKEYWORD: {keyword}")
+        print(html[start:end])
