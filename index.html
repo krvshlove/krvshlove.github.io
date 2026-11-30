@@ -514,6 +514,25 @@ img {
   line-height: 1;
 }
 
+/* Цветные иконки музыкальных площадок */
+
+.release-platform-link img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.spotify-logo {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #1ed760;
+  color: #000;
+  font-size: 29px;
+  font-weight: 900;
+}
 </style>
 </head>
 
@@ -585,24 +604,20 @@ img {
         </a>
 
         <div class="release-platforms">
-          <a class="release-platform-link" href="https://music.yandex.ru/artist/26848261"
-             target="_blank" rel="noopener noreferrer" aria-label="Yandex Music">
-            <span class="platform-logo">Я</span>
-          </a>
+   <a class="release-platform-link" href="https://music.yandex.ru/artist/26848261"
+   target="_blank" rel="noopener noreferrer" aria-label="Yandex Music">
+  <img src="yandex.png" alt="Yandex Music">
+</a>
 
-          <a class="release-platform-link" href="https://vk.ru/artist/773346568574113902"
-             target="_blank" rel="noopener noreferrer" aria-label="VK Music">
-            <span class="platform-logo">vk</span>
-          </a>
+<a class="release-platform-link" href="https://vk.ru/artist/773346568574113902"
+   target="_blank" rel="noopener noreferrer" aria-label="VK Music">
+  <img src="vk-music.png" alt="VK Music">
+</a>
 
-          <a class="release-platform-link" href="https://open.spotify.com/artist/7yC8K3YjmOvHLdVMmU1apf"
-             target="_blank" rel="noopener noreferrer" aria-label="Spotify">
-            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" fill="currentColor"/>
-              <path d="M6.5 9.2c4.2-1.1 8.7-.5 11.2 1.1M7.3 12.2c3.4-.8 7-.3 9.4 1.1M8 15.1c2.8-.6 5.4-.2 7.4.9"
-                fill="none" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </a>
+<a class="release-platform-link" href="https://open.spotify.com/artist/7yC8K3YjmOvHLdVMmU1apf"
+   target="_blank" rel="noopener noreferrer" aria-label="Spotify">
+  <span class="spotify-logo">≋</span>
+</a>
         </div>
       </div>
     </div>
