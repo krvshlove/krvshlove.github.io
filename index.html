@@ -481,6 +481,39 @@ img {
   }
 }
 
+
+/* RELEASE PLATFORM LOGOS */
+
+.release-platforms {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.release-platform-link {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  transition: .25s;
+}
+
+.release-platform-link:hover {
+  color: var(--red);
+  border-color: var(--red);
+  transform: translateY(-3px);
+}
+
+.platform-logo {
+  font-family: "Unbounded", sans-serif;
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1;
+}
+
 </style>
 </head>
 
@@ -524,16 +557,14 @@ img {
 </section>
 
 
+
 <section class="section" id="release">
   <div class="section-heading">
     <h2>Latest release</h2>
     <span>01 / RELEASE</span>
   </div>
 
-  <a class="release-card" id="release-card"
-     href="https://music.yandex.ru/artist/26848261"
-     target="_blank" rel="noopener noreferrer">
-
+  <div class="release-card" id="release-card">
     <div class="release-image">
       <img id="release-cover" src="artist.jpg" alt="Release cover">
     </div>
@@ -545,13 +576,38 @@ img {
 
       <div>
         <div class="release-year" id="release-date">2026 / SINGLE</div>
-        <div class="release-open">
+
+        <a class="release-open" id="release-main-link"
+           href="https://music.yandex.ru/artist/26848261"
+           target="_blank" rel="noopener noreferrer">
           <span>LISTEN NOW</span>
           <span>↗</span>
+        </a>
+
+        <div class="release-platforms">
+          <a class="release-platform-link" href="https://music.yandex.ru/artist/26848261"
+             target="_blank" rel="noopener noreferrer" aria-label="Yandex Music">
+            <span class="platform-logo">Я</span>
+          </a>
+
+          <a class="release-platform-link" href="https://vk.ru/artist/773346568574113902"
+             target="_blank" rel="noopener noreferrer" aria-label="VK Music">
+            <span class="platform-logo">vk</span>
+          </a>
+
+          <a class="release-platform-link" href="https://open.spotify.com/artist/7yC8K3YjmOvHLdVMmU1apf"
+             target="_blank" rel="noopener noreferrer" aria-label="Spotify">
+            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" fill="currentColor"/>
+              <path d="M6.5 9.2c4.2-1.1 8.7-.5 11.2 1.1M7.3 12.2c3.4-.8 7-.3 9.4 1.1M8 15.1c2.8-.6 5.4-.2 7.4.9"
+                fill="none" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </a>
         </div>
       </div>
     </div>
-  </a>
+  </div>
+</section>
 
   <div class="platforms">
     <a class="platform" href="https://music.yandex.ru/artist/26848261" target="_blank" rel="noopener noreferrer">
@@ -637,7 +693,7 @@ async function loadRelease() {
 
     document.getElementById("release-title").textContent = release.title || "Latest release";
     document.getElementById("release-cover").src = release.cover || "artist.jpg";
-    document.getElementById("release-card").href = release.url || "https://music.yandex.ru/artist/26848261";
+    document.getElementById("release-main-link").href = release.url || "https://music.yandex.ru/artist/26848261";
 
     if (release.year) {
       document.getElementById("release-date").textContent = release.year + " / SINGLE";
