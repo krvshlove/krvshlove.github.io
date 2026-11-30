@@ -516,22 +516,27 @@ img {
 
 /* Цветные иконки музыкальных площадок */
 
-.release-platform-link img {
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
+.release-platform-link {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  transition: transform .2s;
 }
 
-.spotify-logo {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: #1ed760;
-  color: #000;
-  font-size: 29px;
-  font-weight: 900;
+.release-platform-link:hover {
+  transform: translateY(-3px);
+}
+
+.release-platform-link img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 12px;
 }
 </style>
 </head>
@@ -616,7 +621,7 @@ img {
 
 <a class="release-platform-link" href="https://open.spotify.com/artist/7yC8K3YjmOvHLdVMmU1apf"
    target="_blank" rel="noopener noreferrer" aria-label="Spotify">
-  <span class="spotify-logo">≋</span>
+  <img src="spotify.png" alt="Spotify">
 </a>
         </div>
       </div>
