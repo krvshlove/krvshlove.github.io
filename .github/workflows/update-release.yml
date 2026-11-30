@@ -17,7 +17,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
 
       - name: Install Python
         uses: actions/setup-python@v5
@@ -37,12 +36,3 @@ jobs:
           git add release.json
           git diff --cached --quiet || git commit -m "Update latest release"
           git push origin HEAD:main
-
-      # Transition: GitHub Pages may still publish from design-test.
-      # Fast-forward it to main while it exists; safe to delete this step
-      # once Pages is switched to main and design-test is removed.
-      - name: Keep design-test in sync (if it still exists)
-        run: |
-          if git ls-remote --exit-code --heads origin design-test >/dev/null; then
-            git push origin HEAD:design-test || echo "design-test has its own commits; not overwriting it"
-          fi
