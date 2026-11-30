@@ -321,71 +321,6 @@ svg.ico { width: 1em; height: 1em; fill: currentColor; flex-shrink: 0; }
 .footer-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
 .footer-row a:hover { color: var(--accent); }
 
-/* ---------- flex ---------- */
-.flex { position: relative; overflow: hidden; isolation: isolate; border-top: 1px solid var(--line); }
-.flex-bg {
-  position: absolute; z-index: -1; left: 0; top: 50%; translate: 0 -50%;
-  font-family: var(--display); font-weight: 900; text-transform: uppercase;
-  font-size: clamp(120px, 26vw, 380px); line-height: .8; letter-spacing: -.06em;
-  color: #141414; white-space: nowrap; user-select: none; pointer-events: none;
-}
-.flex-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 90px); align-items: center; }
-.flex-art { position: relative; perspective: 1000px; }
-.flex-card {
-  position: relative; overflow: hidden; aspect-ratio: 1;
-  border: 1px solid var(--line);
-  box-shadow: 0 40px 80px -40px rgba(0,0,0,.9);
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(-2.5deg);
-  transform-style: preserve-3d;
-  transition: transform .5s var(--ease);
-}
-.flex-card.tilting { transition: transform .08s linear; }
-.flex-card img { width: 100%; height: 100%; object-fit: cover; }
-.flex-card .glare {
-  position: absolute; inset: 0; pointer-events: none; opacity: 0;
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.28), rgba(255,79,168,.10) 32%, transparent 60%);
-  mix-blend-mode: soft-light; transition: opacity .4s;
-}
-.flex-card.tilting .glare { opacity: 1; }
-.flex-card .tag {
-  position: absolute; left: 12px; bottom: 12px; z-index: 2;
-  font-size: 10px; letter-spacing: .2em; font-weight: 700; line-height: 1;
-  padding: 6px 8px; background: rgba(10,10,10,.82);
-}
-.flex-card.rev { animation: rev .09s linear 12; }
-@keyframes rev {
-  0% { translate: 0 0; } 25% { translate: -3px 1px; } 50% { translate: 2px -2px; } 75% { translate: -1px 2px; } 100% { translate: 0 0; }
-}
-.badge {
-  position: absolute; z-index: 3; top: -38px; left: -26px; width: clamp(104px, 11vw, 140px);
-  filter: drop-shadow(0 10px 20px rgba(0,0,0,.5));
-}
-.badge .ring { animation: spin 14s linear infinite; transform-origin: 50% 50%; }
-.badge circle { fill: var(--accent); }
-.badge text { font-family: var(--mono); font-weight: 700; font-size: 10.5px; letter-spacing: .12em; fill: var(--accent-ink); text-transform: uppercase; }
-.badge .core { font-family: var(--display); font-weight: 900; font-size: 30px; letter-spacing: -.04em; text-transform: lowercase; }
-.sticker {
-  position: absolute; z-index: 3; right: -18px; bottom: 16%;
-  font-size: 10px; letter-spacing: .2em; font-weight: 700; line-height: 1; text-transform: uppercase;
-  background: var(--accent); color: var(--accent-ink); padding: 8px 10px;
-}
-.flex-copy h3 {
-  font-family: var(--display); font-weight: 900; text-transform: uppercase;
-  font-size: clamp(30px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.04em; margin: 18px 0 20px;
-}
-.flex-copy h3 em { font-style: normal; color: var(--accent); }
-.flex-copy p { color: #b5b2ab; font-size: 13px; line-height: 1.9; max-width: 440px; }
-.specs { list-style: none; margin: 28px 0; border-top: 1px solid var(--line); }
-.specs li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
-.specs li span:first-child { color: var(--muted); letter-spacing: .14em; text-transform: uppercase; font-size: 10px; }
-.specs li span:last-child { text-align: right; }
-@media (max-width: 760px) {
-  .flex-grid { grid-template-columns: 1fr; }
-  .flex-art { margin: 20px 10px 0; }
-  .badge { top: -30px; left: -6px; }
-  .sticker { right: -6px; }
-}
-
 /* ---------- parallax ---------- */
 [data-px] { will-change: translate; }
 main, .footer { overflow-x: clip; }
@@ -471,7 +406,6 @@ body.party .hero-title .ch:nth-child(2n) { animation-delay: .15s; }
     <a class="mark" href="#top" aria-label="krvsh — наверх">krvsh<span>.</span></a>
     <nav class="nav" aria-label="Разделы">
       <a href="#release">Релиз</a>
-      <a href="#flex">Флекс</a>
       <a href="#listen">Слушать</a>
       <a href="#socials">Соцсети</a>
     </nav>
@@ -560,50 +494,11 @@ body.party .hero-title .ch:nth-child(2n) { animation-delay: .15s; }
     </div>
   </section>
 
-  <section class="section flex" id="flex">
-    <div class="flex-bg" data-px="-0.3" data-px-axis="x" aria-hidden="true">флекс флекс флекс</div>
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2 data-px="0.08" data-px-axis="x">Флекс</h2>
-        <span class="label">02 / Ночь</span>
-      </div>
-    </div>
-    <div class="wrap flex-grid">
-      <div class="flex-art reveal">
-        <div class="flex-card" id="flex-card" data-px="0.05">
-          <img src="flex.webp" alt="krvsh у белой машины с огнём на капоте, ночной город" width="960" height="960" loading="lazy">
-          <div class="glare" aria-hidden="true"></div>
-          <span class="tag">НОЧЬ / 002</span>
-        </div>
-        <svg class="badge" viewBox="0 0 120 120" aria-hidden="true">
-          <defs><path id="badge-ring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
-          <circle cx="60" cy="60" r="58"/>
-          <g class="ring"><text><textPath href="#badge-ring" textLength="272" lengthAdjust="spacing">ночной выезд ✦ krvsh ✦ флекс ✦</textPath></text></g>
-          <text class="core" x="60" y="70" text-anchor="middle">k</text>
-        </svg>
-        <span class="sticker" data-px="-0.08">тюнинг: огонь</span>
-      </div>
-
-      <div class="flex-copy reveal">
-        <span class="label accent">[ ночной выезд ]</span>
-        <h3>Едем<br><em>на стиле</em></h3>
-        <p>Белая классика, огонь на капоте и трек на повторе. Ночной город — лучшая сцена.</p>
-        <ul class="specs">
-          <li><span>Кузов</span><span>белая классика</span></li>
-          <li><span>Тюнинг</span><span>огонь на капоте</span></li>
-          <li><span>Скорость</span><span>по ощущениям</span></li>
-          <li><span>В колонках</span><span>krvsh на повторе</span></li>
-        </ul>
-        <button class="btn primary ignite" id="ignite" type="button">Завести мотор <span class="arr" aria-hidden="true">↗</span></button>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="listen">
     <div class="wrap">
       <div class="section-head reveal">
         <h2 data-px="0.08" data-px-axis="x">Слушать</h2>
-        <span class="label">03 / Стриминг</span>
+        <span class="label">02 / Стриминг</span>
       </div>
 
       <div class="listen-grid reveal">
@@ -631,7 +526,7 @@ body.party .hero-title .ch:nth-child(2n) { animation-delay: .15s; }
     <div class="wrap">
       <div class="section-head reveal">
         <h2 data-px="0.08" data-px-axis="x">На связи</h2>
-        <span class="label">04 / Соцсети</span>
+        <span class="label">03 / Соцсети</span>
       </div>
 
       <div class="social-list reveal">
@@ -873,41 +768,6 @@ body.party .hero-title .ch:nth-child(2n) { animation-delay: .15s; }
     "font:900 40px Unbounded,sans-serif;color:#ff4fa8", "font:12px monospace;color:#aaa"
   );
 
-  // ---------- flex ----------
-  const card = $("flex-card");
-  card.addEventListener("pointermove", (e) => {
-    if (!finePointer.matches || noMotion.matches) return;
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    card.classList.add("tilting");
-    card.style.setProperty("--ry", ((x - 0.5) * 16).toFixed(2) + "deg");
-    card.style.setProperty("--rx", ((0.5 - y) * 16).toFixed(2) + "deg");
-    card.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
-    card.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
-  });
-  card.addEventListener("pointerleave", () => {
-    card.classList.remove("tilting");
-    card.style.setProperty("--rx", "0deg");
-    card.style.setProperty("--ry", "0deg");
-  });
-
-  const revLines = [
-    "Врум-врум. Ремень не забудь",
-    "Мотор прогрет. Трек включён",
-    "Соседи проснулись — значит, работает",
-    "0 до 100: когда-нибудь. Но красиво",
-    "Огонь на капоте — это не тюнинг, это характер",
-  ];
-  let revIdx = 0;
-  $("ignite").addEventListener("click", () => {
-    card.classList.remove("rev");
-    void card.offsetWidth; // restart the shake
-    card.classList.add("rev");
-    rain(36, ["✦", "★", "k", "✦", "♪"]);
-    toast(revLines[revIdx++ % revLines.length]);
-  });
-  card.addEventListener("animationend", () => card.classList.remove("rev"));
-
   // active nav
   const links = [...document.querySelectorAll(".nav a")];
   const spy = "IntersectionObserver" in window && new IntersectionObserver((entries) => {
@@ -916,7 +776,7 @@ body.party .hero-title .ch:nth-child(2n) { animation-delay: .15s; }
       links.forEach((a) => a.classList.toggle("is-active", a.hash === "#" + en.target.id));
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  if (spy) ["release", "flex", "listen", "socials"].forEach((id) => spy.observe($(id)));
+  if (spy) ["release", "listen", "socials"].forEach((id) => spy.observe($(id)));
 })();
 </script>
 </body>
