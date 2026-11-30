@@ -3,155 +3,555 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>krvsh — official links</title>
-<meta name="description" content="krvsh — music, socials and releases.">
-<style>
-:root{--bg:#090909;--fg:#f2f0eb;--muted:#999;--line:#333}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
-main{width:min(920px,92%);margin:auto;padding:42px 0 70px}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;margin:54px 0 48px}
-.photo{width:100%;aspect-ratio:1/1;object-fit:cover;filter:grayscale(.18) contrast(1.08);border:1px solid var(--line)}
-h1{font-size:clamp(64px,13vw,140px);letter-spacing:-.09em;line-height:.8;margin:0 0 24px;font-weight:900}
-.tag{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
-.intro{font-size:14px;line-height:1.6;color:#c6c6c6;max-width:330px}
-.section{border-top:1px solid var(--line);padding:22px 0;margin-top:26px}
-.section-title{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-a.link{display:flex;align-items:center;justify-content:space-between;padding:18px;border:1px solid var(--line);color:var(--fg);text-decoration:none;text-transform:uppercase;letter-spacing:.08em;font-size:12px;transition:.18s}
-a.link:hover{background:var(--fg);color:var(--bg)}
-a.link span:last-child{font-size:17px}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>krvsh</title>
+<meta name="description" content="krvsh — independent artist">
+<meta name="theme-color" content="#0a0a0a">
 
-/* Latest release */
-.release-card{
-display:flex;align-items:center;gap:18px;
-width:100%;padding:14px;
-border:1px solid var(--line);
-background:transparent;color:var(--fg);
-text-align:left;text-decoration:none;
-cursor:pointer;transition:.2s;
-font:inherit
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0a0a0a;
+  --fg: #e8e6e1;
+  --muted: #777;
+  --red: #d62828;
+  --line: rgba(232,230,225,.22);
 }
-.release-card:hover{background:#171717;border-color:#777}
-.release-cover{width:110px;height:110px;object-fit:cover;flex-shrink:0}
-.release-info{font-size:12px;color:var(--muted);line-height:1.6}
-.release-info strong{display:block;color:var(--fg);font-size:18px;margin-bottom:5px}
-.release-hint{font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px;color:#aaa}
-.release-platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-.release-platform{
-display:flex;align-items:center;justify-content:space-between;
-padding:16px;border:1px solid var(--line);
-color:var(--fg);text-decoration:none;
-text-transform:uppercase;letter-spacing:.06em;
-font-size:11px;transition:.18s
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-.release-platform:hover{background:var(--fg);color:var(--bg)}
-.release-platform span:last-child{font-size:16px}
-footer{margin-top:48px;display:flex;justify-content:space-between;color:#777;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-@media(max-width:650px){
-main{padding-top:26px}
-.hero{grid-template-columns:1fr;gap:24px;margin:36px 0}
-.photo{max-height:430px}
-h1{font-size:clamp(72px,18vw,120px)}
-.links{grid-template-columns:1fr}
-.top{font-size:9px}
-footer{gap:12px}
-.release-cover{width:88px;height:88px}
-.release-platforms{grid-template-columns:1fr}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Space Mono", monospace;
+  overflow-x: hidden;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.wrap {
+  width: min(1400px, 92%);
+  margin: auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.topbar .mark {
+  font-family: "Unbounded", sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+}
+
+.topbar .status {
+  color: var(--muted);
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 0 70px;
+  position: relative;
+}
+
+.hero-tag {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--red);
+  margin-bottom: 30px;
+}
+
+.hero-title {
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(70px, 19vw, 240px);
+  font-weight: 900;
+  letter-spacing: -.09em;
+  line-height: .85;
+  text-transform: lowercase;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title span {
+  display: block;
+}
+
+.hero-title span:nth-child(2) {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--fg);
+  padding-left: 9%;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 50px;
+  gap: 30px;
+}
+
+.hero-desc {
+  max-width: 430px;
+  font-size: 12px;
+  line-height: 2;
+  color: #aaa;
+}
+
+.hero-note {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.section {
+  padding: 100px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(24px, 5vw, 48px);
+  letter-spacing: -2px;
+  text-transform: uppercase;
+}
+
+.section-heading span {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.release-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  transition: border-color .3s;
+}
+
+.release-card:hover {
+  border-color: var(--red);
+}
+
+.release-image {
+  overflow: hidden;
+  position: relative;
+  background: #161616;
+}
+
+.release-image img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  filter: grayscale(15%);
+  transition: transform .6s, filter .6s;
+}
+
+.release-card:hover .release-image img {
+  transform: scale(1.025);
+  filter: grayscale(0%);
+}
+
+.release-info {
+  padding: clamp(25px, 5vw, 70px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 300px;
+}
+
+.release-meta {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--red);
+}
+
+.release-info h3 {
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(24px, 4vw, 50px);
+  line-height: 1.2;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.release-year {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.release-open {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+  padding-top: 20px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.release-open span:last-child {
+  color: var(--red);
+  transition: transform .2s;
+}
+
+.release-card:hover .release-open span:last-child {
+  transform: translateX(6px);
+}
+
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.platform {
+  padding: 20px;
+  border: 1px solid var(--line);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: background .2s, color .2s, border .2s;
+}
+
+.platform:hover {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.platform span {
+  float: right;
+}
+
+.listen-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.listen-link {
+  padding: 35px 30px;
+  border: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  transition: .25s;
+}
+
+.listen-link:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.listen-link .arrow {
+  font-size: 20px;
+}
+
+.social-list {
+  border-top: 1px solid var(--line);
+}
+
+.social-link {
+  padding: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(18px, 3vw, 32px);
+  text-transform: uppercase;
+  transition: color .2s, padding .2s;
+}
+
+.social-link:hover {
+  color: var(--red);
+  padding-left: 12px;
+}
+
+.social-link small {
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.footer {
+  padding: 35px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.red {
+  color: var(--red);
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    padding: 18px 0;
+  }
+
+  .topbar .status {
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: 70vh;
+  }
+
+  .hero-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-note {
+    text-align: left;
+  }
+
+  .section {
+    padding: 65px 0;
+  }
+
+  .section-heading {
+    margin-bottom: 25px;
+  }
+
+  .release-card {
+    grid-template-columns: 1fr;
+  }
+
+  .release-info {
+    min-height: 260px;
+  }
+
+  .platforms {
+    grid-template-columns: 1fr;
+  }
+
+  .listen-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .listen-link {
+    padding: 25px 20px;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 15px;
+  }
 }
 </style>
 </head>
+
 <body>
+<div class="wrap">
+
+<header class="topbar">
+  <a class="mark" href="#">KRVSH.</a>
+  <div class="status">Independent artist / 2026</div>
+  <a href="#socials">CONTACT <span class="red">↗</span></a>
+</header>
+
 <main>
-  <div class="top"><span>Independent artist</span><span>Official links / 01</span></div>
 
-  <section class="hero">
-    <img class="photo" src="artist.jpg" alt="krvsh">
-    <div>
-      <h1>krvsh</h1>
-      <div class="tag">Music · visuals · everything else</div>
-      <p class="intro">All my links in one place.<br>Listen, follow, stay around.</p>
+<section class="hero">
+  <div class="hero-tag">[ UNFILTERED / INDEPENDENT ]</div>
+
+  <h1 class="hero-title">
+    <span>krvsh</span>
+    <span>krvsh</span>
+  </h1>
+
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      Independent artist.<br>
+      No rules. No directions.<br>
+      Just music.
+    </p>
+
+    <div class="hero-note">
+      <div>EST. UNKNOWN</div>
+      <div>LOCATION: EVERYWHERE</div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section">
-    <div class="section-title">Listen</div>
-    <div class="links">
-      <a class="link" href="https://music.yandex.ru/artist/26848261" target="_blank" rel="noopener"><span>Yandex Music</span><span>↗</span></a>
-      <a class="link" href="https://vk.ru/artist/773346568574113902" target="_blank" rel="noopener"><span>VK Music</span><span>↗</span></a>
-      <a class="link" href="https://open.spotify.com/artist/7yC8K3YjmOvHLdVMmU1apf" target="_blank" rel="noopener"><span>Spotify</span><span>↗</span></a>
-      <a class="link" href="https://music.youtube.com/channel/UCNgNnBepUZB74AhxBlZ09UQ" target="_blank" rel="noopener"><span>YouTube Music</span><span>↗</span></a>
+<section class="section" id="release">
+  <div class="section-heading">
+    <h2>Latest release</h2>
+    <span>01 / RELEASE</span>
+  </div>
+
+  <a class="release-card" id="release-card"
+     href="https://music.yandex.ru/artist/26848261"
+     target="_blank" rel="noopener noreferrer">
+
+    <div class="release-image">
+      <img id="release-cover" src="artist.jpg" alt="Release cover">
     </div>
-  </section>
 
-  <section class="section">
-    <div class="section-title">Follow</div>
-    <div class="links">
-      <a class="link" href="https://t.me/Krvsh_lv" target="_blank" rel="noopener"><span>Telegram</span><span>↗</span></a>
-      <a class="link" href="https://www.instagram.com/_krvsh___?psln=OGQ5ZDc2ODk2ZA==" target="_blank" rel="noopener"><span>Instagram</span><span>↗</span></a>
-      <a class="link" href="https://vk.ru/krvsh_lv" target="_blank" rel="noopener"><span>VK</span><span>↗</span></a>
-      <a class="link" href="https://www.tiktok.com/@krvsh.luv" target="_blank" rel="noopener"><span>TikTok</span><span>↗</span></a>
-    </div>
-  </section>
+    <div class="release-info">
+      <div class="release-meta">[ LATEST DROP ]</div>
 
-  <section class="section">
-    <div class="section-title">Latest release</div>
+      <h3 id="release-title">Loading...</h3>
 
-    <a class="release-card" id="release-card"
-       href="https://music.yandex.ru/artist/26848261"
-       target="_blank" rel="noopener">
-      <img class="release-cover" id="release-cover" src="artist.jpg" alt="Latest release cover">
-      <div class="release-info">
-        <strong id="release-title">Latest release</strong>
-        <span>krvsh</span>
-        <div class="release-hint">Open release ↗</div>
+      <div>
+        <div class="release-year" id="release-date">2026 / SINGLE</div>
+        <div class="release-open">
+          <span>LISTEN NOW</span>
+          <span>↗</span>
+        </div>
       </div>
+    </div>
+  </a>
+
+  <div class="platforms">
+    <a class="platform" href="https://music.yandex.ru/artist/26848261" target="_blank" rel="noopener noreferrer">
+      Yandex Music <span>↗</span>
     </a>
 
-    <div class="release-platforms">
-      <a class="release-platform" href="https://music.yandex.ru/artist/26848261" target="_blank" rel="noopener">
-        <span>Yandex Music</span><span>↗</span>
-      </a>
-      <a class="release-platform" href="https://vk.ru/artist/773346568574113902" target="_blank" rel="noopener">
-        <span>VK Music</span><span>↗</span>
-      </a>
-      <a class="release-platform" href="https://open.spotify.com/artist/7yC8K3YjmOvHLdVMmU1apf" target="_blank" rel="noopener">
-        <span>Spotify</span><span>↗</span>
-      </a>
-    </div>
+    <a class="platform" href="https://vk.ru/artist/773346568574113902" target="_blank" rel="noopener noreferrer">
+      VK Music <span>↗</span>
+    </a>
 
-    <div id="release-updated" style="font-size:10px;color:#777;margin-top:10px"></div>
-  </section>
+    <a class="platform" href="https://open.spotify.com/artist/7yC8K3YjmOvHLdVMmU1apf" target="_blank" rel="noopener noreferrer">
+      Spotify <span>↗</span>
+    </a>
+  </div>
+</section>
 
-  <footer><span>krvsh © 2026</span><span>Made to be heard.</span></footer>
+<section class="section" id="listen">
+  <div class="section-heading">
+    <h2>Listen</h2>
+    <span>02 / STREAM</span>
+  </div>
+
+  <div class="listen-grid">
+    <a class="listen-link" href="https://music.yandex.ru/artist/26848261" target="_blank" rel="noopener noreferrer">
+      <span>Yandex Music</span><span class="arrow">↗</span>
+    </a>
+
+    <a class="listen-link" href="https://vk.ru/artist/773346568574113902" target="_blank" rel="noopener noreferrer">
+      <span>VK Music</span><span class="arrow">↗</span>
+    </a>
+
+    <a class="listen-link" href="https://open.spotify.com/artist/7yC8K3YjmOvHLdVMmU1apf" target="_blank" rel="noopener noreferrer">
+      <span>Spotify</span><span class="arrow">↗</span>
+    </a>
+
+    <a class="listen-link" href="https://music.youtube.com/channel/UCNgNnBepUZB74AhxBlZ09UQ" target="_blank" rel="noopener noreferrer">
+      <span>YouTube Music</span><span class="arrow">↗</span>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="socials">
+  <div class="section-heading">
+    <h2>Elsewhere</h2>
+    <span>03 / SOCIAL</span>
+  </div>
+
+  <div class="social-list">
+    <a class="social-link" href="https://t.me/Krvsh_lv" target="_blank" rel="noopener noreferrer">
+      <span>Telegram</span><small>↗</small>
+    </a>
+
+    <a class="social-link" href="https://www.instagram.com/_krvsh___?psln=OGQ5ZDc2ODk2ZA==" target="_blank" rel="noopener noreferrer">
+      <span>Instagram</span><small>↗</small>
+    </a>
+
+    <a class="social-link" href="https://www.tiktok.com/@krvsh.luv" target="_blank" rel="noopener noreferrer">
+      <span>TikTok</span><small>↗</small>
+    </a>
+
+    <a class="social-link" href="https://vk.ru/krvsh_lv" target="_blank" rel="noopener noreferrer">
+      <span>VK</span><small>↗</small>
+    </a>
+  </div>
+</section>
+
 </main>
 
+<footer class="footer">
+  <span>KRVSH. / INDEPENDENT</span>
+  <span>ALL RIGHTS RESERVED © 2026</span>
+</footer>
+
+</div>
+
 <script>
-(async()=>{
- try {
-   const response=await fetch('./release.json?'+Date.now());
-   if(!response.ok) return;
+async function loadRelease() {
+  try {
+    const response = await fetch("./release.json?t=" + Date.now());
+    if (!response.ok) throw new Error("Release data unavailable");
 
-   const release=await response.json();
+    const release = await response.json();
 
-   if(release.title)
-     document.getElementById('release-title').textContent=release.title;
+    document.getElementById("release-title").textContent = release.title || "Latest release";
+    document.getElementById("release-cover").src = release.cover || "artist.jpg";
+    document.getElementById("release-card").href = release.url || "https://music.yandex.ru/artist/26848261";
 
-   if(release.cover)
-     document.getElementById('release-cover').src=release.cover;
+    if (release.year) {
+      document.getElementById("release-date").textContent = release.year + " / SINGLE";
+    }
+  } catch (error) {
+    document.getElementById("release-title").textContent = "Latest release";
+    console.error(error);
+  }
+}
 
-   if(release.url)
-     document.getElementById('release-card').href=release.url;
-
-   if(release.updated_at)
-     document.getElementById('release-updated').textContent='Auto-updated';
- } catch(e) {
-   console.error('Could not load release.json',e);
- }
-})();
+loadRelease();
 </script>
 </body>
 </html>
