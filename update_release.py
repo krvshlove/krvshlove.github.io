@@ -50,7 +50,9 @@ def main():
                 release = {
                     "title": title,
                     "year": str(year or ""),
-                    "cover": cover
+                    "cover": cover,
+                    "type": "Album" if section == "albums" else "Single",
+                    "browse_id": item.get("browseId") or "",
                 }
 
                 if release not in releases:
@@ -80,7 +82,13 @@ def main():
     result = {
         "title": latest["title"],
         "cover": latest["cover"],
+        "year": latest["year"],
+        "type": latest["type"],
         "url": ARTIST_URL,
+        "yt_url": (
+            f"https://music.youtube.com/browse/{latest['browse_id']}"
+            if latest["browse_id"] else ""
+        ),
         "updated_at": datetime.now(timezone.utc).isoformat()
     }
 
