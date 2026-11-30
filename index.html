@@ -327,6 +327,30 @@ svg.ico { width: 1em; height: 1em; fill: currentColor; flex-shrink: 0; }
 .footer-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
 .footer-row a:hover { color: var(--accent); }
 
+/* ---------- fun ---------- */
+.rec { cursor: pointer; font-family: var(--mono); }
+.footer-big { cursor: pointer; }
+.rec i { font-style: normal; display: inline-block; animation: blink 1.4s steps(2) infinite; }
+.rec:hover { background: var(--accent); color: var(--accent-ink); }
+@keyframes blink { 50% { opacity: 0; } }
+.psst kbd {
+  font-family: var(--mono); font-size: 9px; padding: 2px 5px; margin-left: 3px;
+  border: 1px solid var(--line-strong); border-bottom-width: 2px; color: var(--fg);
+}
+.drop {
+  position: fixed; top: -40px; z-index: 110; pointer-events: none;
+  font-family: var(--display); font-weight: 900; color: var(--accent);
+  animation: fall linear forwards;
+}
+@keyframes fall { to { transform: translateY(calc(100vh + 80px)) rotate(var(--r, 360deg)); } }
+body.party .hero-photo img { animation: hue 2s linear infinite; filter: none; }
+body.party .hero-photo::after { opacity: 0; }
+body.party .marquee-track { animation-duration: 6s; }
+body.party .hero-title .ch { animation: bounce .6s var(--ease) infinite alternate; }
+body.party .hero-title .ch:nth-child(2n) { animation-delay: .15s; }
+@keyframes hue { to { filter: hue-rotate(360deg) saturate(1.6); } }
+@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-12%); } }
+
 /* ---------- reveal ---------- */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
@@ -404,7 +428,7 @@ svg.ico { width: 1em; height: 1em; fill: currentColor; flex-shrink: 0; }
       <figure class="hero-photo">
         <img src="artist.jpg" alt="krvsh covering their face with crossed hands" width="640" height="640" fetchpriority="high">
         <span class="corner tl">KRVSH / 001</span>
-        <span class="corner br">REC ●</span>
+        <button class="corner br rec" id="rec" type="button" title="don't press this">REC <i>●</i></button>
       </figure>
       <h1 class="hero-title" aria-label="krvsh"><span class="clip" aria-hidden="true"><span class="ch">k</span><span class="ch">r</span><span class="ch">v</span><span class="ch">s</span><span class="ch">h</span></span></h1>
     </div>
@@ -535,6 +559,7 @@ svg.ico { width: 1em; height: 1em; fill: currentColor; flex-shrink: 0; }
     <div class="footer-row label">
       <span>krvsh. / independent</span>
       <span>© <span id="year">2026</span> all rights reserved</span>
+      <span class="psst">psst… type <kbd>k</kbd><kbd>r</kbd><kbd>v</kbd><kbd>s</kbd><kbd>h</kbd></span>
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
@@ -628,6 +653,68 @@ svg.ico { width: 1em; height: 1em; fill: currentColor; flex-shrink: 0; }
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
   }, { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".reveal").forEach((el) => io ? io.observe(el) : el.classList.add("in"));
+
+  // ---------- fun ----------
+  const recJokes = [
+    "Recording… just kidding, it's a jpeg",
+    "Shh. Don't tell anyone you saw my face",
+    "This hand sign means \"stream my music\"",
+    "Fun fact: the bracelet is louder than the bass",
+    "You pressed it. I told you not to.",
+    "Studio budget: 0. Vibes budget: infinite",
+    "Okay, now you owe me one stream",
+  ];
+  let recIdx = 0;
+  $("rec").addEventListener("click", () => toast(recJokes[recIdx++ % recJokes.length]));
+
+  const rain = (n = 40) => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const glyphs = ["♥", "✦", "k", "♥", "★", "♪"];
+    for (let i = 0; i < n; i++) {
+      const d = document.createElement("span");
+      d.className = "drop";
+      d.textContent = glyphs[i % glyphs.length];
+      d.style.left = Math.random() * 100 + "vw";
+      d.style.fontSize = 14 + Math.random() * 28 + "px";
+      d.style.animationDuration = 2.5 + Math.random() * 3 + "s";
+      d.style.animationDelay = Math.random() * 1.5 + "s";
+      d.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+      d.addEventListener("animationend", () => d.remove());
+      document.body.appendChild(d);
+    }
+  };
+
+  const secret = "krvsh";
+  let typed = "", partyTimer;
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+    typed = (typed + e.key.toLowerCase()).slice(-secret.length);
+    if (typed !== secret) return;
+    typed = "";
+    document.body.classList.add("party");
+    document.querySelector(".hero-title").classList.remove("done");
+    rain(60);
+    toast("Secret unlocked. Rent is now 10 streams a day");
+    clearTimeout(partyTimer);
+    partyTimer = setTimeout(() => {
+      document.body.classList.remove("party");
+      document.querySelector(".hero-title").classList.add("done");
+    }, 8000);
+  });
+
+  // poke the big footer logo
+  let pokes = 0;
+  const pokeLines = ["Ouch", "Stop poking me", "I'm a logo, not a button", "Fine. Have some hearts"];
+  document.querySelector(".footer-big").addEventListener("click", () => {
+    const line = pokeLines[Math.min(pokes++, pokeLines.length - 1)];
+    toast(line);
+    if (pokes >= pokeLines.length) { rain(30); pokes = 0; }
+  });
+
+  console.log(
+    "%ckrvsh%c\nhey, nosy. you're reading the source instead of streaming.\nfine — type k r v s h on the page.",
+    "font:900 40px Unbounded,sans-serif;color:#ff4fa8", "font:12px monospace;color:#aaa"
+  );
 
   // active nav
   const links = [...document.querySelectorAll(".nav a")];
