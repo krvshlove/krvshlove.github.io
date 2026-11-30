@@ -62,6 +62,23 @@ footer{gap:12px}
 .release-cover{width:88px;height:88px}
 .release-platforms{grid-template-columns:1fr}
 }
+.release-platform-link img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.spotify-logo {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #1ed760;
+  color: #000;
+  font-size: 29px;
+  font-weight: 900;
+}
 </style>
 </head>
 <body>
@@ -112,15 +129,20 @@ footer{gap:12px}
     </a>
 
     <div class="release-platforms">
-      <a class="release-platform" href="https://music.yandex.ru/artist/26848261" target="_blank" rel="noopener">
-        <span>Yandex Music</span><span>↗</span>
-      </a>
-      <a class="release-platform" href="https://vk.ru/artist/773346568574113902" target="_blank" rel="noopener">
-        <span>VK Music</span><span>↗</span>
-      </a>
-      <a class="release-platform" href="https://open.spotify.com/artist/7yC8K3YjmOvHLdVMmU1apf" target="_blank" rel="noopener">
-        <span>Spotify</span><span>↗</span>
-      </a>
+    <a class="release-platform-link" href="https://music.yandex.ru/artist/26848261"
+   target="_blank" rel="noopener noreferrer" aria-label="Yandex Music">
+  <img src="yandex.png" alt="Yandex Music">
+</a>
+
+<a class="release-platform-link" href="https://vk.ru/artist/773346568574113902"
+   target="_blank" rel="noopener noreferrer" aria-label="VK Music">
+  <img src="vk-music.png" alt="VK Music">
+</a>
+
+<a class="release-platform-link" href="https://open.spotify.com/artist/7yC8K3YjmOvHLdVMmU1apf"
+   target="_blank" rel="noopener noreferrer" aria-label="Spotify">
+  <span class="spotify-logo">≋</span>
+</a>
     </div>
 
     <div id="release-updated" style="font-size:10px;color:#777;margin-top:10px"></div>
