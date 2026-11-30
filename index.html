@@ -322,7 +322,7 @@ svg.ico { width: 1em; height: 1em; fill: currentColor; flex-shrink: 0; }
 .footer-row a:hover { color: var(--accent); }
 
 /* ---------- flex ---------- */
-.flex { position: relative; overflow: hidden; isolation: isolate; }
+.flex { position: relative; overflow: hidden; isolation: isolate; border-top: 1px solid var(--line); }
 .flex-bg {
   position: absolute; z-index: -1; left: 0; top: 50%; translate: 0 -50%;
   font-family: var(--display); font-weight: 900; text-transform: uppercase;
@@ -333,8 +333,8 @@ svg.ico { width: 1em; height: 1em; fill: currentColor; flex-shrink: 0; }
 .flex-art { position: relative; perspective: 1000px; }
 .flex-card {
   position: relative; overflow: hidden; aspect-ratio: 1;
-  border: 1px solid var(--line-strong);
-  box-shadow: 0 50px 90px -40px rgba(255,110,0,.55), 0 0 0 1px rgba(255,255,255,.04);
+  border: 1px solid var(--line);
+  box-shadow: 0 40px 80px -40px rgba(0,0,0,.9);
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(-2.5deg);
   transform-style: preserve-3d;
   transition: transform .5s var(--ease);
@@ -343,7 +343,7 @@ svg.ico { width: 1em; height: 1em; fill: currentColor; flex-shrink: 0; }
 .flex-card img { width: 100%; height: 100%; object-fit: cover; }
 .flex-card .glare {
   position: absolute; inset: 0; pointer-events: none; opacity: 0;
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.35), rgba(255,170,60,.12) 30%, transparent 60%);
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.28), rgba(255,79,168,.10) 32%, transparent 60%);
   mix-blend-mode: soft-light; transition: opacity .4s;
 }
 .flex-card.tilting .glare { opacity: 1; }
@@ -363,31 +363,22 @@ svg.ico { width: 1em; height: 1em; fill: currentColor; flex-shrink: 0; }
 .badge .ring { animation: spin 14s linear infinite; transform-origin: 50% 50%; }
 .badge circle { fill: var(--accent); }
 .badge text { font-family: var(--mono); font-weight: 700; font-size: 10.5px; letter-spacing: .12em; fill: var(--accent-ink); text-transform: uppercase; }
-.badge .core { font-size: 34px; letter-spacing: 0; }
+.badge .core { font-family: var(--display); font-weight: 900; font-size: 30px; letter-spacing: -.04em; text-transform: lowercase; }
 .sticker {
   position: absolute; z-index: 3; right: -18px; bottom: 16%;
-  font-family: var(--display); font-weight: 900; font-size: clamp(13px, 1.4vw, 17px); text-transform: uppercase;
-  background: var(--fg); color: var(--bg); padding: 8px 12px; rotate: 7deg;
-  box-shadow: 4px 4px 0 var(--accent);
+  font-size: 10px; letter-spacing: .2em; font-weight: 700; line-height: 1; text-transform: uppercase;
+  background: var(--accent); color: var(--accent-ink); padding: 8px 10px;
 }
-.flex-copy h2 {
+.flex-copy h3 {
   font-family: var(--display); font-weight: 900; text-transform: uppercase;
-  font-size: clamp(40px, 6.4vw, 92px); line-height: .92; letter-spacing: -.05em; margin: 18px 0 22px;
+  font-size: clamp(30px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.04em; margin: 18px 0 20px;
 }
-.flame {
-  background: linear-gradient(90deg, #ff2b2b, #ff7a00, #ffd400, #ff7a00, #ff2b2b);
-  background-size: 200% 100%;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: flame 3.5s linear infinite;
-}
-@keyframes flame { to { background-position: -200% 0; } }
+.flex-copy h3 em { font-style: normal; color: var(--accent); }
 .flex-copy p { color: #b5b2ab; font-size: 13px; line-height: 1.9; max-width: 440px; }
 .specs { list-style: none; margin: 28px 0; border-top: 1px solid var(--line); }
 .specs li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
 .specs li span:first-child { color: var(--muted); letter-spacing: .14em; text-transform: uppercase; font-size: 10px; }
 .specs li span:last-child { text-align: right; }
-.btn.ignite { background: linear-gradient(90deg, #ff2b2b, #ff7a00); border-color: transparent; color: #fff; }
-.btn.ignite:hover { background: linear-gradient(90deg, #ff2b2b, #ff7a00); color: #fff; transform: translateY(-2px); box-shadow: 0 12px 30px -10px #ff5a00; }
 @media (max-width: 760px) {
   .flex-grid { grid-template-columns: 1fr; }
   .flex-art { margin: 20px 10px 0; }
@@ -571,6 +562,12 @@ body.party .hero-title .ch:nth-child(2n) { animation-delay: .15s; }
 
   <section class="section flex" id="flex">
     <div class="flex-bg" data-px="-0.3" data-px-axis="x" aria-hidden="true">флекс флекс флекс</div>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 data-px="0.08" data-px-axis="x">Флекс</h2>
+        <span class="label">02 / Ночь</span>
+      </div>
+    </div>
     <div class="wrap flex-grid">
       <div class="flex-art reveal">
         <div class="flex-card" id="flex-card" data-px="0.05">
@@ -582,22 +579,22 @@ body.party .hero-title .ch:nth-child(2n) { animation-delay: .15s; }
           <defs><path id="badge-ring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
           <circle cx="60" cy="60" r="58"/>
           <g class="ring"><text><textPath href="#badge-ring" textLength="272" lengthAdjust="spacing">ночной выезд ✦ krvsh ✦ флекс ✦</textPath></text></g>
-          <text class="core" x="60" y="72" text-anchor="middle">🔥</text>
+          <text class="core" x="60" y="70" text-anchor="middle">k</text>
         </svg>
         <span class="sticker" data-px="-0.08">тюнинг: огонь</span>
       </div>
 
       <div class="flex-copy reveal">
-        <span class="label accent">[ ★ / флекс ]</span>
-        <h2>Едем<br><span class="flame">на стиле</span></h2>
+        <span class="label accent">[ ночной выезд ]</span>
+        <h3>Едем<br><em>на стиле</em></h3>
         <p>Белая классика, огонь на капоте и трек на повторе. Ночной город — лучшая сцена.</p>
         <ul class="specs">
           <li><span>Кузов</span><span>белая классика</span></li>
-          <li><span>Тюнинг</span><span>огонь на капоте 🔥</span></li>
+          <li><span>Тюнинг</span><span>огонь на капоте</span></li>
           <li><span>Скорость</span><span>по ощущениям</span></li>
           <li><span>В колонках</span><span>krvsh на повторе</span></li>
         </ul>
-        <button class="btn ignite" id="ignite" type="button">Завести мотор <span aria-hidden="true">🏁</span></button>
+        <button class="btn primary ignite" id="ignite" type="button">Завести мотор <span class="arr" aria-hidden="true">↗</span></button>
       </div>
     </div>
   </section>
@@ -606,7 +603,7 @@ body.party .hero-title .ch:nth-child(2n) { animation-delay: .15s; }
     <div class="wrap">
       <div class="section-head reveal">
         <h2 data-px="0.08" data-px-axis="x">Слушать</h2>
-        <span class="label">02 / Стриминг</span>
+        <span class="label">03 / Стриминг</span>
       </div>
 
       <div class="listen-grid reveal">
@@ -634,7 +631,7 @@ body.party .hero-title .ch:nth-child(2n) { animation-delay: .15s; }
     <div class="wrap">
       <div class="section-head reveal">
         <h2 data-px="0.08" data-px-axis="x">На связи</h2>
-        <span class="label">03 / Соцсети</span>
+        <span class="label">04 / Соцсети</span>
       </div>
 
       <div class="social-list reveal">
@@ -906,7 +903,7 @@ body.party .hero-title .ch:nth-child(2n) { animation-delay: .15s; }
     card.classList.remove("rev");
     void card.offsetWidth; // restart the shake
     card.classList.add("rev");
-    rain(36, ["🔥", "🔥", "✦", "🏁"]);
+    rain(36, ["✦", "★", "k", "✦", "♪"]);
     toast(revLines[revIdx++ % revLines.length]);
   });
   card.addEventListener("animationend", () => card.classList.remove("rev"));
