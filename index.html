@@ -129,17 +129,10 @@ svg.ico { width: 1em; height: 1em; fill: currentColor; flex-shrink: 0; }
 }
 .hero-photo img {
   width: 100%; height: 100%; object-fit: cover;
-  filter: grayscale(1) contrast(1.1) brightness(.92);
   transform: scale(1.14);
   transition: filter .8s var(--ease), transform 1.2s var(--ease);
 }
-.hero-photo::after {
-  content: ""; position: absolute; inset: 0;
-  background: var(--accent); mix-blend-mode: multiply; opacity: .28;
-  transition: opacity .8s var(--ease);
-}
-.hero-photo:hover img { filter: grayscale(0) contrast(1.05); transform: scale(1.1); }
-.hero-photo:hover::after { opacity: 0; }
+.hero-photo:hover img { transform: scale(1.1); }
 .hero-photo .corner {
   position: absolute; z-index: 2;
   font-size: 10px; letter-spacing: .2em; font-weight: 700; line-height: 1;
@@ -328,6 +321,80 @@ svg.ico { width: 1em; height: 1em; fill: currentColor; flex-shrink: 0; }
 .footer-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
 .footer-row a:hover { color: var(--accent); }
 
+/* ---------- flex ---------- */
+.flex { position: relative; overflow: hidden; isolation: isolate; }
+.flex-bg {
+  position: absolute; z-index: -1; left: 0; top: 50%; translate: 0 -50%;
+  font-family: var(--display); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(120px, 26vw, 380px); line-height: .8; letter-spacing: -.06em;
+  color: #141414; white-space: nowrap; user-select: none; pointer-events: none;
+}
+.flex-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 90px); align-items: center; }
+.flex-art { position: relative; perspective: 1000px; }
+.flex-card {
+  position: relative; overflow: hidden; aspect-ratio: 1;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 50px 90px -40px rgba(255,110,0,.55), 0 0 0 1px rgba(255,255,255,.04);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(-2.5deg);
+  transform-style: preserve-3d;
+  transition: transform .5s var(--ease);
+}
+.flex-card.tilting { transition: transform .08s linear; }
+.flex-card img { width: 100%; height: 100%; object-fit: cover; }
+.flex-card .glare {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.35), rgba(255,170,60,.12) 30%, transparent 60%);
+  mix-blend-mode: soft-light; transition: opacity .4s;
+}
+.flex-card.tilting .glare { opacity: 1; }
+.flex-card .tag {
+  position: absolute; left: 12px; bottom: 12px; z-index: 2;
+  font-size: 10px; letter-spacing: .2em; font-weight: 700; line-height: 1;
+  padding: 6px 8px; background: rgba(10,10,10,.82);
+}
+.flex-card.rev { animation: rev .09s linear 12; }
+@keyframes rev {
+  0% { translate: 0 0; } 25% { translate: -3px 1px; } 50% { translate: 2px -2px; } 75% { translate: -1px 2px; } 100% { translate: 0 0; }
+}
+.badge {
+  position: absolute; z-index: 3; top: -38px; left: -26px; width: clamp(104px, 11vw, 140px);
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,.5));
+}
+.badge .ring { animation: spin 14s linear infinite; transform-origin: 50% 50%; }
+.badge circle { fill: var(--accent); }
+.badge text { font-family: var(--mono); font-weight: 700; font-size: 10.5px; letter-spacing: .12em; fill: var(--accent-ink); text-transform: uppercase; }
+.badge .core { font-size: 34px; letter-spacing: 0; }
+.sticker {
+  position: absolute; z-index: 3; right: -18px; bottom: 16%;
+  font-family: var(--display); font-weight: 900; font-size: clamp(13px, 1.4vw, 17px); text-transform: uppercase;
+  background: var(--fg); color: var(--bg); padding: 8px 12px; rotate: 7deg;
+  box-shadow: 4px 4px 0 var(--accent);
+}
+.flex-copy h2 {
+  font-family: var(--display); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(40px, 6.4vw, 92px); line-height: .92; letter-spacing: -.05em; margin: 18px 0 22px;
+}
+.flame {
+  background: linear-gradient(90deg, #ff2b2b, #ff7a00, #ffd400, #ff7a00, #ff2b2b);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: flame 3.5s linear infinite;
+}
+@keyframes flame { to { background-position: -200% 0; } }
+.flex-copy p { color: #b5b2ab; font-size: 13px; line-height: 1.9; max-width: 440px; }
+.specs { list-style: none; margin: 28px 0; border-top: 1px solid var(--line); }
+.specs li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+.specs li span:first-child { color: var(--muted); letter-spacing: .14em; text-transform: uppercase; font-size: 10px; }
+.specs li span:last-child { text-align: right; }
+.btn.ignite { background: linear-gradient(90deg, #ff2b2b, #ff7a00); border-color: transparent; color: #fff; }
+.btn.ignite:hover { background: linear-gradient(90deg, #ff2b2b, #ff7a00); color: #fff; transform: translateY(-2px); box-shadow: 0 12px 30px -10px #ff5a00; }
+@media (max-width: 760px) {
+  .flex-grid { grid-template-columns: 1fr; }
+  .flex-art { margin: 20px 10px 0; }
+  .badge { top: -30px; left: -6px; }
+  .sticker { right: -6px; }
+}
+
 /* ---------- parallax ---------- */
 [data-px] { will-change: translate; }
 main, .footer { overflow-x: clip; }
@@ -351,7 +418,6 @@ main, .footer { overflow-x: clip; }
 }
 @keyframes fall { to { transform: translateY(calc(100vh + 80px)) rotate(var(--r, 360deg)); } }
 body.party .hero-photo img { animation: hue 2s linear infinite; filter: none; }
-body.party .hero-photo::after { opacity: 0; }
 body.party .marquee-track { animation-duration: 6s; }
 body.party .hero-title .ch { animation: bounce .6s var(--ease) infinite alternate; }
 body.party .hero-title .ch:nth-child(2n) { animation-delay: .15s; }
@@ -414,6 +480,7 @@ body.party .hero-title .ch:nth-child(2n) { animation-delay: .15s; }
     <a class="mark" href="#top" aria-label="krvsh — наверх">krvsh<span>.</span></a>
     <nav class="nav" aria-label="Разделы">
       <a href="#release">Релиз</a>
+      <a href="#flex">Флекс</a>
       <a href="#listen">Слушать</a>
       <a href="#socials">Соцсети</a>
     </nav>
@@ -499,6 +566,39 @@ body.party .hero-title .ch:nth-child(2n) { animation-delay: .15s; }
           </div>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section class="section flex" id="flex">
+    <div class="flex-bg" data-px="-0.3" data-px-axis="x" aria-hidden="true">флекс флекс флекс</div>
+    <div class="wrap flex-grid">
+      <div class="flex-art reveal">
+        <div class="flex-card" id="flex-card" data-px="0.05">
+          <img src="flex.webp" alt="krvsh у белой машины с огнём на капоте, ночной город" width="960" height="960" loading="lazy">
+          <div class="glare" aria-hidden="true"></div>
+          <span class="tag">НОЧЬ / 002</span>
+        </div>
+        <svg class="badge" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="badge-ring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <circle cx="60" cy="60" r="58"/>
+          <g class="ring"><text><textPath href="#badge-ring" textLength="272" lengthAdjust="spacing">ночной выезд ✦ krvsh ✦ флекс ✦</textPath></text></g>
+          <text class="core" x="60" y="72" text-anchor="middle">🔥</text>
+        </svg>
+        <span class="sticker" data-px="-0.08">тюнинг: огонь</span>
+      </div>
+
+      <div class="flex-copy reveal">
+        <span class="label accent">[ ★ / флекс ]</span>
+        <h2>Едем<br><span class="flame">на стиле</span></h2>
+        <p>Белая классика, огонь на капоте и трек на повторе. Ночной город — лучшая сцена.</p>
+        <ul class="specs">
+          <li><span>Кузов</span><span>белая классика</span></li>
+          <li><span>Тюнинг</span><span>огонь на капоте 🔥</span></li>
+          <li><span>Скорость</span><span>по ощущениям</span></li>
+          <li><span>В колонках</span><span>krvsh на повторе</span></li>
+        </ul>
+        <button class="btn ignite" id="ignite" type="button">Завести мотор <span aria-hidden="true">🏁</span></button>
+      </div>
     </div>
   </section>
 
@@ -725,9 +825,8 @@ body.party .hero-title .ch:nth-child(2n) { animation-delay: .15s; }
   let recIdx = 0;
   $("rec").addEventListener("click", () => toast(recJokes[recIdx++ % recJokes.length]));
 
-  const rain = (n = 40) => {
+  const rain = (n = 40, glyphs = ["♥", "✦", "k", "♥", "★", "♪"]) => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const glyphs = ["♥", "✦", "k", "♥", "★", "♪"];
     for (let i = 0; i < n; i++) {
       const d = document.createElement("span");
       d.className = "drop";
@@ -777,6 +876,41 @@ body.party .hero-title .ch:nth-child(2n) { animation-delay: .15s; }
     "font:900 40px Unbounded,sans-serif;color:#ff4fa8", "font:12px monospace;color:#aaa"
   );
 
+  // ---------- flex ----------
+  const card = $("flex-card");
+  card.addEventListener("pointermove", (e) => {
+    if (!finePointer.matches || noMotion.matches) return;
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    card.classList.add("tilting");
+    card.style.setProperty("--ry", ((x - 0.5) * 16).toFixed(2) + "deg");
+    card.style.setProperty("--rx", ((0.5 - y) * 16).toFixed(2) + "deg");
+    card.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+    card.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+  });
+  card.addEventListener("pointerleave", () => {
+    card.classList.remove("tilting");
+    card.style.setProperty("--rx", "0deg");
+    card.style.setProperty("--ry", "0deg");
+  });
+
+  const revLines = [
+    "Врум-врум. Ремень не забудь",
+    "Мотор прогрет. Трек включён",
+    "Соседи проснулись — значит, работает",
+    "0 до 100: когда-нибудь. Но красиво",
+    "Огонь на капоте — это не тюнинг, это характер",
+  ];
+  let revIdx = 0;
+  $("ignite").addEventListener("click", () => {
+    card.classList.remove("rev");
+    void card.offsetWidth; // restart the shake
+    card.classList.add("rev");
+    rain(36, ["🔥", "🔥", "✦", "🏁"]);
+    toast(revLines[revIdx++ % revLines.length]);
+  });
+  card.addEventListener("animationend", () => card.classList.remove("rev"));
+
   // active nav
   const links = [...document.querySelectorAll(".nav a")];
   const spy = "IntersectionObserver" in window && new IntersectionObserver((entries) => {
@@ -785,7 +919,7 @@ body.party .hero-title .ch:nth-child(2n) { animation-delay: .15s; }
       links.forEach((a) => a.classList.toggle("is-active", a.hash === "#" + en.target.id));
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  if (spy) ["release", "listen", "socials"].forEach((id) => spy.observe($(id)));
+  if (spy) ["release", "flex", "listen", "socials"].forEach((id) => spy.observe($(id)));
 })();
 </script>
 </body>
